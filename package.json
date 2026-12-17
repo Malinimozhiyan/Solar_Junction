@@ -1,0 +1,17 @@
+{
+  "name": "solar-junction-website",
+  "version": "1.0.0",
+  "description": "Website for Solar Junction (S.J Enterprises) - On-Grid, Hybrid, and Off-Grid Solar Installations",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "express-rate": "^0.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
