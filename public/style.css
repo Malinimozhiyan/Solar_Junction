@@ -75,6 +75,7 @@ body {
     text-transform: uppercase;
     letter-spacing: 0.6px;
 }
+
 .logo-img {
     height: 48px;
     width: auto;
@@ -82,6 +83,7 @@ body {
     object-fit: contain;
     display: block;
 }
+
 nav {
     display: flex;
     align-items: center;
@@ -200,7 +202,7 @@ nav a:hover {
     font-size: 0.98rem;
 }
 
-/* Services */
+/* Services (Center-aligned last row) */
 .services {
     padding: 72px 0;
 }
@@ -222,12 +224,15 @@ nav a:hover {
 }
 
 .cards-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 24px;
 }
 
 .card {
+    flex: 1 1 290px;
+    max-width: 360px;
     background: var(--white);
     padding: 28px;
     border-radius: 12px;
@@ -407,6 +412,69 @@ footer p {
     margin-bottom: 4px;
 }
 
+/* Responsive Solar Applications Section (Center-aligned last row) */
+.category-row-section {
+    background: var(--white);
+    padding: 72px 0;
+    border-bottom: 3px solid var(--yellow-sun);
+}
+
+.row-title {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--blue-dark);
+    margin-bottom: 36px;
+}
+
+.category-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+}
+
+.category-card {
+    flex: 1 1 290px;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    background: #f8fafc;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+}
+
+.category-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.category-label {
+    padding: 16px 12px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.3px;
+}
+
+.label-blue { background: var(--blue-primary); }
+.label-green { background: var(--green-primary); }
+.label-yellow {
+    background: var(--yellow-sun);
+    color: var(--text-dark);
+}
+
 @media (max-width: 768px) {
     .hero-grid,
     .form-wrapper {
@@ -420,5 +488,176 @@ footer p {
     }
     nav a:not(.btn-nav) {
         display: none;
+    }
+}
+
+/* PM Surya Ghar Subsidy Section */
+.subsidy-section {
+    background: #f0fdf4; /* Very light eco green */
+    padding: 72px 0;
+    border-bottom: 3px solid var(--yellow-sun);
+}
+
+.subsidy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.subsidy-image-wrapper {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(21, 128, 61, 0.15);
+    border: 4px solid var(--white);
+}
+
+.subsidy-img {
+    width: 100%;
+    height: auto;
+    max-height: 480px;
+    object-fit: cover;
+    display: block;
+}
+
+.subsidy-badge-overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(15, 23, 42, 0.9);
+    color: var(--white);
+    padding: 12px 18px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-left: 4px solid var(--yellow-sun);
+    backdrop-filter: blur(4px);
+}
+
+.subsidy-badge-overlay .badge-icon {
+    font-size: 1.8rem;
+}
+
+.subsidy-badge-overlay strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--yellow-sun);
+}
+
+.subsidy-badge-overlay small {
+    font-size: 0.78rem;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-scheme {
+    display: inline-block;
+    background: #15803d;
+    color: var(--white);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+}
+
+.subsidy-content h2 {
+    font-size: 2.2rem;
+    color: var(--blue-dark);
+    line-height: 1.25;
+    margin-bottom: 16px;
+}
+
+.subtitle-text {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.subsidy-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.subsidy-stat-card {
+    background: var(--white);
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid #dcfce7;
+    border-left: 4px solid var(--green-primary);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.stat-icon {
+    font-size: 1.8rem;
+}
+
+.subsidy-stat-card h4 {
+    font-size: 1.15rem;
+    color: #15803d;
+    font-weight: 700;
+}
+
+.subsidy-stat-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.subsidy-checklist {
+    list-style: none;
+    margin-bottom: 28px;
+}
+
+.subsidy-checklist li {
+    font-size: 0.98rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.subsidy-checklist li span {
+    color: var(--green-primary);
+    font-weight: bold;
+}
+
+.subsidy-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.subsidy-cta .btn-primary {
+    align-self: flex-start;
+    padding: 14px 28px;
+}
+
+.subsidy-note {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+@media (max-width: 900px) {
+    .subsidy-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+    .subsidy-content h2 {
+        font-size: 1.8rem;
+    }
+    .subsidy-cta .btn-primary {
+        align-self: stretch;
+        text-align: center;
     }
 }
