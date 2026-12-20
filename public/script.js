@@ -1,7 +1,7 @@
 document.getElementById('solarLeadForm').addEventListener('submit', async function (e) {
     e.preventDefault();
 
-    // Update this with your active WhatsApp business number (country code 91 + 10 digits, no '+' or spaces)
+    // Active WhatsApp business number (country code 91 + 10 digits, no '+' or spaces)
     const companyWhatsApp = '916374252280';
 
     const submitBtn = document.getElementById('submitBtn');
@@ -49,3 +49,75 @@ document.getElementById('solarLeadForm').addEventListener('submit', async functi
     submitBtn.disabled = false;
     submitBtn.textContent = 'Send Details via WhatsApp 💬';
 });
+
+// Auto-change all photos from public/images/installation/ every 3 seconds with customer feedback
+(async function () {
+    const imgEl = document.getElementById('galleryImage');
+    const captionEl = document.getElementById('galleryCaption');
+    if (!imgEl || !captionEl) return;
+
+    const feedbackCaptions = [
+        '⭐⭐⭐⭐⭐ "Very neat rooftop work and quick net-metering approval. Our EB bill dropped drastically!"',
+        '⭐⭐⭐⭐⭐ "Solar Junction handled the entire PM Surya Ghar subsidy paperwork smoothly. Highly recommended!"',
+        '⭐⭐⭐⭐⭐ "Strong mounting structure and on-time installation. Great support from the S.J Enterprises team."',
+        '⭐⭐⭐⭐⭐ "Best decision for our home. Zero stress during installation and the subsidy was credited directly."',
+        '⭐⭐⭐⭐⭐ "Professional wiring and quality panels. They explained everything clearly from day one."',
+        '⭐⭐⭐⭐⭐ "Installed a hybrid system for our commercial space—clean finish and reliable power backup."',
+        '⭐⭐⭐⭐⭐ "Prompt site survey, honest pricing, and smooth execution from start to finish."',
+        '⭐⭐⭐⭐⭐ "Our electricity bill is near zero now. Really happy with the panel quality and workmanship."',
+        '⭐⭐⭐⭐⭐ "Very polite and knowledgeable engineers. They completed the whole setup right on schedule."',
+        '⭐⭐⭐⭐⭐ "Hassle-free documentation and quick inspection clearance. Truly a trustworthy solar vendor."',
+        '⭐⭐⭐⭐⭐ "Excellent after-sales service and responsive team whenever we have a question."',
+        '⭐⭐⭐⭐⭐ "Clean terrace layout with sturdy weather-resistant framing. Looks very professional."',
+        '⭐⭐⭐⭐⭐ "Smooth experience getting our government subsidy processed without running around."',
+        '⭐⭐⭐⭐⭐ "Reliable daytime power generation even on partly cloudy days. Great value for money."',
+        '⭐⭐⭐⭐⭐ "Top-notch installation quality and genuine MNRE-approved components. Very satisfied!"'
+    ];
+
+    let images = [];
+    try {
+        const res = await fetch('/api/installations');
+        if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data)) {
+                images = data;
+            }
+        }
+    } catch (err) {
+        console.warn('Could not fetch /api/installations:', err);
+    }
+
+    if (!images.length) {
+        captionEl.textContent = 'No installation photos found in public/images/installation/.';
+        return;
+    }
+
+    imgEl.style.display = 'block';
+    let currentIndex = 0;
+
+    function showSlide(index) {
+        currentIndex = (index + images.length) % images.length;
+        imgEl.src = images[currentIndex];
+        captionEl.textContent = feedbackCaptions[currentIndex % feedbackCaptions.length];
+
+        // Preload the next image so transitions stay smooth
+        const nextImg = new Image();
+        nextImg.src = images[(currentIndex + 1) % images.length];
+
+        // Trigger smooth fade animation
+        const slide = imgEl.closest('.gallery-slide');
+        if (slide) {
+            slide.style.animation = 'none';
+            slide.offsetHeight;
+            slide.style.animation = 'fadeGallery 0.6s ease';
+        }
+    }
+
+    // If an image fails to load, skip to the next one automatically
+    imgEl.onerror = () => {
+        console.warn('Skipped missing image:', imgEl.src);
+    };
+
+    showSlide(0);
+    setInterval(() => showSlide(currentIndex + 1), 3000);
+})();

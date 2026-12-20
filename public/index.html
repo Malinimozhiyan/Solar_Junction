@@ -205,24 +205,18 @@
         </div>
     </section>
     <!-- Gallery Section -->
+    <!-- Gallery Section (Auto-loads all 30+ photos from images/installation/) -->
     <section id="gallery" class="gallery">
         <div class="container">
             <div class="section-header">
                 <h2>Recent Solar Installations</h2>
                 <p>Weather-resistant mounting structures and precision wiring installed by S.J Enterprises.</p>
             </div>
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80" alt="5 kW Residential Rooftop On-Grid Solar Installation" loading="lazy">
-                    <div class="caption">5 kW Residential On-Grid Rooftop System</div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=800&q=80" alt="15 kW Commercial Hybrid Solar Setup" loading="lazy">
-                    <div class="caption">15 kW Commercial Hybrid Solar &amp; Battery Setup</div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80" alt="10 kW Independent Off-Grid Solar Plant" loading="lazy">
-                    <div class="caption">10 kW Independent Off-Grid Solar Plant</div>
+            <div class="gallery-carousel" id="galleryCarousel">
+                <div class="gallery-slide active">
+<!--                    <span class="gallery-counter" id="galleryCounter"></span>-->
+                    <img id="galleryImage" src="" alt="Solar Junction Installation" style="display: none;">
+                    <div class="caption" id="galleryCaption"></div>
                 </div>
             </div>
         </div>

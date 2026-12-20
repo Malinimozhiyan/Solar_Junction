@@ -39,13 +39,55 @@ app.post('/api/lead', (req, res) => {
 
     res.status(200).json({ success: true, message: 'Lead recorded successfully' });
 });
+app.get('/api/installations', (req, res) => {
+    const dirPath = path.join(__dirname, 'public', 'images', 'installation');
+    console.log('Checking folder:', dirPath);
+    console.log('Folder exists?', fs.existsSync(dirPath));
 
+    if (!fs.existsSync(dirPath)) {
+        return res.json([]);
+    }
+
+    const files = fs.readdirSync(dirPath);
+    console.log('Files found:', files);
+
+    const imageExtensions = /\.(jpe?g|png|webp|gif|bmp|avif)$/i;
+    const images = files
+        .filter(file => imageExtensions.test(file))
+        .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+        .map(file => `images/installation/${file}`);
+
+    res.json(images);
+});
+// // API endpoint to dynamically list all photos in public/images/installation/
+// app.get('/api/installations', (req, res) => {
+//     const dirPath = path.join(__dirname, 'public', 'images', 'installation');
+//
+//     if (!fs.existsSync(dirPath)) {
+//         return res.json([]);
+//     }
+//
+//     try {
+//         const imageExtensions = /\.(jpe?g|png|webp|gif|bmp|avif)$/i;
+//         const files = fs.readdirSync(dirPath);
+//         const images = files
+//             .filter(file => imageExtensions.test(file))
+//             .sort((a, b) => a.localeCompare(b, undefined, { numeric: true })) // sorts 2, 3... 10 properly
+//             .map(file => `images/installation/${file}`);
+//
+//         res.json(images);
+//     } catch (err) {
+//         console.error('Error reading installation images:', err.message);
+//         res.status(500).json([]);
+//     }
+// });
+//
 // Health check endpoint for hosting platforms
 app.get('/health', (req, res) => {
     res.status(200).json({ status: 'ok', service: 'Solar Junction S.J Enterprises' });
 });
 
-// Fallback route to serve index.html
+// Fallback route to serve index.html (MUST be the last route)
 app.get('*', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
