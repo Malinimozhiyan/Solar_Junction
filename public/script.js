@@ -74,7 +74,37 @@ document.getElementById('solarLeadForm').addEventListener('submit', async functi
         '⭐⭐⭐⭐⭐ "Top-notch installation quality and genuine MNRE-approved components. Very satisfied!"'
     ];
 
-    let images = [];
+    const fallbackImages = [
+        'images/installation/2.png',
+        'images/installation/3.png',
+        'images/installation/4.png',
+        'images/installation/5.png',
+        'images/installation/6.png',
+        'images/installation/7.jpeg',
+        'images/installation/8.jpeg',
+        'images/installation/9.jpeg',
+        'images/installation/10.jpeg',
+        'images/installation/11.jpeg',
+        'images/installation/12.jpeg',
+        'images/installation/13.jpeg',
+        'images/installation/14.jpeg',
+        'images/installation/15.jpeg',
+        'images/installation/16.jpeg',
+        'images/installation/17.jpeg',
+        'images/installation/18.jpeg',
+        'images/installation/19.jpeg',
+        'images/installation/20.jpeg',
+        'images/installation/21.jpeg',
+        'images/installation/22.jpeg',
+        'images/installation/23.jpeg',
+        'images/installation/24.jpeg',
+        'images/installation/25.jpeg',
+        'images/installation/26.jpeg',
+        'images/installation/27.jpeg',
+        'images/installation/28.jpeg',
+        'images/installation/29.jpeg',
+        'images/installation/30.jpeg'
+    ];
     try {
         const res = await fetch('/api/installations');
         if (res.ok) {
