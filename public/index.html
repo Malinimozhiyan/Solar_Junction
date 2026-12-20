@@ -22,8 +22,8 @@
             </a>
             <nav>
                 <a href="#subsidy">Returns &amp; Subsidy</a>
-                <a href="#services">Solutions</a>
                 <a href="#vendor-rating">Vendor Rating</a>
+                <a href="#services">Solutions</a>
                 <a href="#gallery">Installations</a>
                 <a href="#quote" class="btn-nav">Get Free Quote</a>
             </nav>
@@ -214,96 +214,114 @@
             </div>
         </div>
     </section>
-    <!-- Services Section -->
+
+    <!-- Combined Solar Applications & Solutions (Click-to-Flip Cards) -->
     <section id="services" class="services">
         <div class="container">
             <div class="section-header">
-                <h2>Our Solar Installation Solutions</h2>
-                <p>Choose the right solar architecture for your home, office, farmhouse, or commercial facility.</p>
+                <h2>Our Solar Applications &amp; Solutions</h2>
+                <p>Click or tap any card to flip and explore our solar solutions.</p>
             </div>
-            <div class="cards-grid">
-                <!-- On-Grid -->
-                <div class="card card-blue">
-                    <div>
-                        <div class="card-icon">🔌</div>
-                        <h3>On-Grid Solar System</h3>
-                        <p>Connected directly to the utility grid with net-metering. Export surplus daytime power back to the grid and cut your monthly electricity bill by up to 90%.</p>
+
+            <div class="flip-grid">
+                <!-- 1. Residential (On-Grid / Hybrid / Off-Grid) -->
+                <div class="flip-card" role="button" tabindex="0" aria-label="Flip Residential Solar card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="images/residential.jpeg" alt="Residential Solar Installation" loading="lazy">
+                            <div class="category-label label-blue">Residential <small>• Tap to view</small></div>
+                        </div>
+                        <div class="flip-card-back card-blue">
+                            <div>
+                                <div class="card-icon">🔌</div>
+                                <h3>On-Grid Solar System</h3>
+                                <p>Connected directly to the utility grid with net-metering. Export surplus daytime power back to the grid and cut your monthly electricity bill by up to 90%.</p>
+                                <span class="tag">Best for: Homes &amp; Offices with stable grid power</span>
+                            </div>
+                            <a href="#quote" class="flip-cta">Get Free Quote →</a>
+                        </div>
                     </div>
-                    <span class="tag">Best for: Homes &amp; Offices with stable grid power</span>
                 </div>
 
-                <!-- Hybrid -->
-                <div class="card card-green">
-                    <div>
-                        <div class="card-icon">🔋</div>
-                        <h3>Hybrid Solar System</h3>
-                        <p>Combines grid connectivity with lithium or tubular battery backup. Export excess power when the grid is up, and keep essential loads running seamlessly during power cuts.</p>
+                <!-- 2. Commercial (Hybrid / On-Grid) -->
+                <div class="flip-card" role="button" tabindex="0" aria-label="Flip Commercial Solar card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="images/commercial.jpeg" alt="Commercial Solar Installation" loading="lazy">
+                            <div class="category-label label-green">Commercial <small>• Tap to view</small></div>
+                        </div>
+                        <div class="flip-card-back card-green">
+                            <div>
+                                <div class="card-icon">🔋</div>
+                                <h3>Hybrid Solar System</h3>
+                                <p>Combines grid connectivity with lithium or tubular battery backup. Export excess power when the grid is up, and keep essential loads running during power cuts.</p>
+                                <span class="tag">Best for: High bills + frequent power outages</span>
+                            </div>
+                            <a href="#quote" class="flip-cta">Get Free Quote →</a>
+                        </div>
                     </div>
-                    <span class="tag">Best for: High bills + frequent power outages</span>
                 </div>
 
-                <!-- Off-Grid -->
-                <div class="card card-yellow">
-                    <div>
-                        <div class="card-icon">🏕️</div>
-                        <h3>Off-Grid Solar System</h3>
-                        <p>Complete energy independence. Generates and stores solar power in dedicated battery banks without relying on any external electricity grid connection.</p>
+                <!-- 3. Solar Water Pump -->
+                <div class="flip-card" role="button" tabindex="0" aria-label="Flip Solar Water Pump card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="images/pump.jpeg" alt="Solar Water Pump" loading="lazy">
+                            <div class="category-label label-yellow">Solar Pump <small>• Tap to view</small></div>
+                        </div>
+                        <div class="flip-card-back card-yellow">
+                            <div>
+                                <div class="card-icon">💧</div>
+                                <h3>Solar Water Pumps</h3>
+                                <p>High-efficiency DC and AC solar pumping solutions for agriculture, borewells, open wells, and drip irrigation. Run pumps all day without diesel costs.</p>
+                                <span class="tag">Best for: Farms, plantations &amp; rural irrigation</span>
+                            </div>
+                            <a href="#quote" class="flip-cta">Get Free Quote →</a>
+                        </div>
                     </div>
-                    <span class="tag">Best for: Farmhouses, remote sites &amp; independent units</span>
                 </div>
 
-                <!-- Solar Water Pumps -->
-                <div class="card card-yellow">
-                    <div>
-                        <div class="card-icon">💧</div>
-                        <h3>Solar Water Pumps</h3>
-                        <p>High-efficiency DC and AC solar pumping solutions for agriculture, borewells, open wells, and drip irrigation. Run your pumps all day without diesel costs or grid dependency.</p>
+                <!-- 4. Solar Water Heater / Off-Grid -->
+                <div class="flip-card" role="button" tabindex="0" aria-label="Flip Solar Water Heater card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="images/waterheater.jpeg" alt="Solar Water Heater" loading="lazy">
+                            <div class="category-label label-blue">Solar Water Heater <small>• Tap to view</small></div>
+                        </div>
+                        <div class="flip-card-back card-blue">
+                            <div>
+                                <div class="card-icon">🏕️</div>
+                                <h3>Off-Grid &amp; Water Heating</h3>
+                                <p>Complete energy independence for remote sites and farmhouses with dedicated battery banks, plus reliable solar water heating systems for homes and hotels.</p>
+                                <span class="tag">Best for: Farmhouses, remote sites &amp; hot water</span>
+                            </div>
+                            <a href="#quote" class="flip-cta">Get Free Quote →</a>
+                        </div>
                     </div>
-                    <span class="tag">Best for: Farms, plantations &amp; rural irrigation</span>
                 </div>
-                <!-- Solar Street Lights -->
-                <div class="card card-yellow">
-                    <div>
-                        <div class="card-icon">💡</div>
-                        <h3>Solar Street Lights</h3>
-                        <p>All-in-one and standalone LED solar street lighting with automatic dusk-to-dawn sensors and long-life LiFePO4 battery backup—zero trenching or monthly electricity bills.</p>                    </div>
-                    <span class="tag">Best for: Farms, plantations &amp; rural irrigation</span>
+
+                <!-- 5. Solar Street Lights -->
+                <div class="flip-card" role="button" tabindex="0" aria-label="Flip Solar Street Light card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="images/streetlight.jpeg" alt="Solar Street Light" loading="lazy">
+                            <div class="category-label label-green">Solar Light <small>• Tap to view</small></div>
+                        </div>
+                        <div class="flip-card-back card-green">
+                            <div>
+                                <div class="card-icon">💡</div>
+                                <h3>Solar Street Lights</h3>
+                                <p>All-in-one and standalone LED solar street lighting with automatic dusk-to-dawn sensors and long-life LiFePO4 battery backup—minimal wiring and no electricity bills.</p>
+                                <span class="tag">Best for: Layouts, campuses, roads &amp; farmhouses</span>
+                            </div>
+                            <a href="#quote" class="flip-cta">Get Free Quote →</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
-    <!-- What We Offer: Visual Category Row -->
-    <section class="category-row-section">
-        <div class="container">
-            <h2 class="row-title">Our Solar Applications</h2>
-            <div class="category-grid">
-                <a href="#quote" class="category-card">
-                    <img src="images/residential.jpeg" alt="Residential Solar Installation" loading="lazy">
-                    <div class="category-label label-blue">Residential</div>
-                </a>
 
-                <a href="#quote" class="category-card">
-                    <img src="images/commercial.jpeg" alt="Commercial Solar Installation" loading="lazy">
-                    <div class="category-label label-green">Commercial</div>
-                </a>
-
-                <a href="#quote" class="category-card">
-                    <img src="images/pump.jpeg" alt="Solar Water Pump" loading="lazy">
-                    <div class="category-label label-yellow">Solar Pump</div>
-                </a>
-
-                <a href="#quote" class="category-card">
-                    <img src="images/waterheater.jpeg" alt="Solar Water Heater" loading="lazy">
-                    <div class="category-label label-blue">Solar Water Heater</div>
-                </a>
-
-                <a href="#quote" class="category-card">
-                    <img src="images/streetlight.jpeg" alt="Solar Light" loading="lazy">
-                    <div class="category-label label-green">Solar Light</div>
-                </a>
-            </div>
-        </div>
-    </section>
     <!-- Gallery Section -->
     <!-- Gallery Section (Auto-loads all 30+ photos from images/installation/) -->
     <section id="gallery" class="gallery">

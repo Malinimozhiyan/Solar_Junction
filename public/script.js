@@ -131,3 +131,40 @@ document.getElementById('solarLeadForm').addEventListener('submit', async functi
     showSlide(0);
     setInterval(() => showSlide(currentIndex + 1), 3000);
 })();
+// Interactive click-to-flip cards + auto-select matching system in quote form
+(function () {
+    const cards = document.querySelectorAll('.flip-card');
+    const systemSelect = document.getElementById('systemType');
+
+    cards.forEach(card => {
+        card.addEventListener('click', (e) => {
+            const ctaLink = e.target.closest('.flip-cta');
+            if (ctaLink) {
+                // Pre-select the matching option in the Get Quote dropdown
+                const title = card.querySelector('.flip-card-back h3')?.textContent.toLowerCase() || '';
+                if (systemSelect) {
+                    if (title.includes('on-grid')) systemSelect.value = 'On-Grid Solar';
+                    else if (title.includes('hybrid')) systemSelect.value = 'Hybrid Solar';
+                    else if (title.includes('pump')) systemSelect.value = 'Solar Water Pump';
+                    else if (title.includes('water heating') || title.includes('off-grid')) systemSelect.value = 'Solar Water Heater';
+                    else if (title.includes('street')) systemSelect.value = 'Solar Street Lights';
+                }
+                return;
+            }
+
+            const isAlreadyFlipped = card.classList.contains('flipped');
+            // Close other flipped cards so only one stays open at a time
+            cards.forEach(other => other.classList.remove('flipped'));
+            if (!isAlreadyFlipped) {
+                card.classList.add('flipped');
+            }
+        });
+
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                card.click();
+            }
+        });
+    });
+})();

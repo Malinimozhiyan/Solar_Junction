@@ -844,3 +844,200 @@ footer p {
         padding: 8px 16px;
     }
 }
+/* Responsive Interactive Flip Cards Grid */
+.flip-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* Centers the last 2 cards on the bottom row */
+    gap: 24px;
+    margin-top: 28px;
+}
+
+.flip-card {
+    background: transparent;
+    flex: 0 1 calc(33.333% - 16px); /* 3 spacious cards per row on laptop */
+    min-width: 280px;
+    min-height: 360px;
+    perspective: 1200px;
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Subtle interactive lift on laptop hover */
+@media (hover: hover) {
+    .flip-card:not(.flipped):hover .flip-card-front {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+    }
+}
+
+.flip-card:focus-visible .flip-card-inner {
+    outline: 3px solid #f59e0b;
+    outline-offset: 4px;
+    border-radius: 14px;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.09);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Front: Application Image */
+.flip-card-front {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.flip-card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+@media (hover: hover) {
+    .flip-card:not(.flipped):hover .flip-card-front img {
+        transform: scale(1.04);
+    }
+}
+
+.flip-card-front .category-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px 14px;
+    text-align: center;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #ffffff;
+    backdrop-filter: blur(4px);
+}
+
+.flip-card-front .category-label small {
+    display: block;
+    margin-top: 2px;
+    font-weight: 500;
+    font-size: 0.82rem;
+    opacity: 0.95;
+}
+
+/* Back: Solution Details */
+.flip-card-back {
+    background: #ffffff;
+    transform: rotateY(180deg);
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    border-top: 5px solid #f59e0b;
+    overflow-y: auto;
+}
+
+.flip-card-back.card-blue { border-top-color: #2563eb; }
+.flip-card-back.card-green { border-top-color: #16a34a; }
+.flip-card-back.card-yellow { border-top-color: #f59e0b; }
+
+.flip-card-back .card-icon {
+    font-size: 1.9rem;
+    margin-bottom: 8px;
+}
+
+.flip-card-back h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    color: #0f172a;
+}
+
+.flip-card-back p {
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: #334155;
+    margin-bottom: 12px;
+}
+
+.flip-card-back .tag {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #166534;
+    background: #f0fdf4;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.flip-cta {
+    display: block;
+    margin-top: 14px;
+    text-align: center;
+    background: #166534;
+    color: #ffffff !important;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.flip-cta:hover {
+    background: #14532d;
+    transform: translateY(-1px);
+}
+
+/* Tablet View: 2 cards per row (last single card centered) */
+@media (max-width: 1024px) {
+    .flip-grid {
+        gap: 20px;
+    }
+    .flip-card {
+        flex: 0 1 calc(50% - 10px);
+        min-height: 360px;
+    }
+    .flip-card-inner {
+        min-height: 360px;
+    }
+}
+
+/* Mobile View: 1 full-width card per row */
+@media (max-width: 640px) {
+    .flip-grid {
+        gap: 18px;
+    }
+    .flip-card {
+        flex: 0 1 100%;
+        min-height: 340px;
+    }
+    .flip-card-inner {
+        min-height: 340px;
+    }
+    .flip-card-back {
+        padding: 20px 18px;
+    }
+}
