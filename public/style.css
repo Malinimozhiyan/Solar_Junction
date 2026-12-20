@@ -21,6 +21,9 @@
 html {
     scroll-behavior: smooth;
 }
+section[id] {
+    scroll-margin-top: 90px;
+}
 
 body {
     font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -867,6 +870,9 @@ footer p {
     .navbar nav a.btn-nav {
         padding: 8px 16px;
     }
+    section[id] {
+        scroll-margin-top: 120px;
+    }
 }
 
 /* Responsive Interactive Flip Cards Grid */
@@ -1073,6 +1079,128 @@ footer p {
         min-height: 360px;
     }
 }
+/* Simple Solar Capacity Calculator (Slider + Big kW Output) */
+.calc-section {
+    padding: 72px 0;
+    background: #f8fafc;
+}
+
+.calc-simple-card {
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 40px 36px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border-top: 5px solid var(--green-primary);
+    text-align: center;
+}
+
+.calc-slider-group {
+    margin-bottom: 30px;
+}
+
+.calc-slider-group label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+}
+
+.units-badge {
+    background: var(--blue-light);
+    color: var(--blue-dark);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.calc-slider-group input[type="range"] {
+    width: 100%;
+    height: 10px;
+    accent-color: var(--green-primary);
+    cursor: pointer;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+
+.calc-output-box {
+    background: #f0fdf4;
+    border: 2px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 28px 20px;
+    margin-bottom: 26px;
+}
+
+.output-label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+}
+
+.output-kw {
+    display: block;
+    font-family: 'Merriweather', Georgia, serif;
+    font-size: 4rem;
+    line-height: 1.1;
+    color: var(--blue-dark);
+    margin: 6px 0 8px;
+}
+
+.output-sub {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.calc-eb-note {
+    background: var(--yellow-warm);
+    border-left: 5px solid var(--blue-primary);
+    border-radius: 10px;
+    padding: 18px 20px;
+    text-align: left;
+}
+
+.calc-eb-note p {
+    font-size: 0.96rem;
+    color: var(--text-dark);
+    line-height: 1.55;
+    margin-bottom: 14px;
+}
+
+.calc-eb-note .btn-whatsapp {
+    width: 100%;
+}
+.calc-quote-link {
+    display: block;
+    text-decoration: none;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .calc-simple-card {
+        padding: 26px 20px;
+    }
+    .output-kw {
+        font-size: 3rem;
+    }
+}
 
 @media (max-width: 640px) {
     .flip-grid {
@@ -1089,3 +1217,4 @@ footer p {
         padding: 20px 18px;
     }
 }
+

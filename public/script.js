@@ -6,13 +6,15 @@ document.getElementById('solarLeadForm').addEventListener('submit', async functi
 
     const submitBtn = document.getElementById('submitBtn');
     const formStatus = document.getElementById('formStatus');
+    const ebInput = document.getElementById('ebNumber');
 
     const leadData = {
         name: document.getElementById('name').value.trim(),
         phone: document.getElementById('phone').value.trim(),
         city: document.getElementById('city').value.trim(),
         systemType: document.getElementById('systemType').value,
-        billAmount: document.getElementById('billAmount').value.trim()
+        billAmount: document.getElementById('billAmount').value.trim(),
+        ebNumber: ebInput ? ebInput.value.trim() : ''
     };
 
     submitBtn.disabled = true;
@@ -30,6 +32,7 @@ document.getElementById('solarLeadForm').addEventListener('submit', async functi
     }
 
     // 2. Format WhatsApp message
+    const ebDisplay = leadData.ebNumber || 'Not provided';
     const message =
         `Hello *Solar Junction (S.J Enterprises)*! ☀️\n` +
         `I am interested in a solar installation.\n\n` +
@@ -37,7 +40,8 @@ document.getElementById('solarLeadForm').addEventListener('submit', async functi
         `*Phone:* ${leadData.phone}\n` +
         `*City:* ${leadData.city}\n` +
         `*System Type:* ${leadData.systemType}\n` +
-        `*Avg. Monthly Bill:* ₹${leadData.billAmount}\n\n` +
+        `*Avg. Monthly Bill:* ₹${leadData.billAmount}\n` +
+        `*EB Consumer No:* ${ebDisplay}\n\n` +
         `Please share a quote and site survey details.`;
 
     const whatsappURL = `https://wa.me/${companyWhatsApp}?text=${encodeURIComponent(message)}`;
@@ -131,6 +135,7 @@ document.getElementById('solarLeadForm').addEventListener('submit', async functi
     showSlide(0);
     setInterval(() => showSlide(currentIndex + 1), 3000);
 })();
+
 // Interactive click-to-flip cards + auto-select matching system in quote form
 (function () {
     const cards = document.querySelectorAll('.flip-card');
@@ -167,4 +172,62 @@ document.getElementById('solarLeadForm').addEventListener('submit', async functi
             }
         });
     });
+})();
+
+// --- Simple Solar kW Capacity Calculator (Slider Only) ---
+(function () {
+    const slider = document.getElementById('calc-daily-slider');
+    const dailyDisplay = document.getElementById('calc-daily-display');
+    const kwOutput = document.getElementById('res-kw');
+    const roofOutput = document.getElementById('res-roof');
+
+    if (!slider) return;
+
+    const UNITS_PER_KW_PER_DAY = 4.5; // Typical generation in Tamil Nadu
+    const SQFT_PER_KW = 90;
+
+    function updateKw() {
+        const dailyUnits = parseFloat(slider.value) || 1;
+        const exactKw = dailyUnits / UNITS_PER_KW_PER_DAY;
+        const recommendedKw = Math.max(1, Math.ceil(exactKw * 2) / 2);
+        const roofNeeded = Math.round(recommendedKw * SQFT_PER_KW);
+
+        dailyDisplay.textContent = `${dailyUnits} ${dailyUnits === 1 ? 'unit' : 'units'}/day`;
+        kwOutput.textContent = `${recommendedKw} kW`;
+        roofOutput.textContent = `Approx. ~${roofNeeded.toLocaleString('en-IN')} sq. ft. of shadow-free roof space needed`;
+    }
+
+    slider.addEventListener('input', updateKw);
+    updateKw();
+})();
+
+// --- Live Input Restrictions for Quote Form ---
+(function () {
+    const nameInput = document.getElementById('name');
+    const cityInput = document.getElementById('city');
+    const phoneInput = document.getElementById('phone');
+    const ebInput = document.getElementById('ebNumber');
+
+    // Allow only letters and spaces
+    const allowLettersOnly = (el) => {
+        if (!el) return;
+        el.addEventListener('input', () => {
+            el.value = el.value.replace(/[^a-zA-Z\s]/g, '');
+        });
+    };
+
+    // Allow only numbers (with optional max length)
+    const allowNumbersOnly = (el, maxLen) => {
+        if (!el) return;
+        el.addEventListener('input', () => {
+            let cleaned = el.value.replace(/\D/g, '');
+            if (maxLen) cleaned = cleaned.slice(0, maxLen);
+            el.value = cleaned;
+        });
+    };
+
+    allowLettersOnly(nameInput);
+    allowLettersOnly(cityInput);
+    allowNumbersOnly(phoneInput, 12);
+    allowNumbersOnly(ebInput);
 })();
