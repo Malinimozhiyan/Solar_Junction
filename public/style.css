@@ -909,6 +909,8 @@ footer p {
     min-height: 360px;
     transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    will-change: transform;
 }
 
 .flip-card.flipped .flip-card-inner {
@@ -925,7 +927,8 @@ footer p {
     -webkit-backface-visibility: hidden;
     border-radius: 14px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.09);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    -webkit-font-smoothing: subpixel-antialiased;
 }
 
 .flip-card-front {
@@ -933,6 +936,11 @@ footer p {
     flex-direction: column;
     background: #ffffff;
     overflow: hidden;
+    transform: rotateY(0deg);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 2;
 }
 
 .flip-card-front img {
@@ -959,7 +967,6 @@ footer p {
     font-size: 1.08rem;
     font-weight: 700;
     color: #ffffff;
-    backdrop-filter: blur(4px);
 }
 
 .flip-card-front .category-label small {
@@ -980,6 +987,27 @@ footer p {
     text-align: left;
     border-top: 5px solid #f59e0b;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Swap visibility cleanly halfway through the flip */
+.flip-card.flipped .flip-card-front {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.flip-card.flipped .flip-card-back {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 2;
+    transition-delay: 0.15s;
 }
 
 .flip-card-back.card-blue { border-top-color: #2563eb; }
