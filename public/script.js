@@ -50,8 +50,8 @@ document.getElementById('solarLeadForm').addEventListener('submit', async functi
     submitBtn.textContent = 'Send Details via WhatsApp 💬';
 });
 
-// Auto-change all photos from public/images/installation/ every 3 seconds with customer feedback
-(async function () {
+// Auto-change all photos from images/installation/ every 3 seconds with customer feedback
+(function () {
     const imgEl = document.getElementById('galleryImage');
     const captionEl = document.getElementById('galleryCaption');
     if (!imgEl || !captionEl) return;
@@ -74,7 +74,7 @@ document.getElementById('solarLeadForm').addEventListener('submit', async functi
         '⭐⭐⭐⭐⭐ "Top-notch installation quality and genuine MNRE-approved components. Very satisfied!"'
     ];
 
-    const fallbackImages = [
+    const images = [
         'images/installation/2.png',
         'images/installation/3.png',
         'images/installation/4.png',
@@ -105,22 +105,6 @@ document.getElementById('solarLeadForm').addEventListener('submit', async functi
         'images/installation/29.jpeg',
         'images/installation/30.jpeg'
     ];
-    try {
-        const res = await fetch('/api/installations');
-        if (res.ok) {
-            const data = await res.json();
-            if (Array.isArray(data)) {
-                images = data;
-            }
-        }
-    } catch (err) {
-        console.warn('Could not fetch /api/installations:', err);
-    }
-
-    if (!images.length) {
-        captionEl.textContent = 'No installation photos found in public/images/installation/.';
-        return;
-    }
 
     imgEl.style.display = 'block';
     let currentIndex = 0;
@@ -143,7 +127,6 @@ document.getElementById('solarLeadForm').addEventListener('submit', async functi
         }
     }
 
-    // If an image fails to load, skip to the next one automatically
     imgEl.onerror = () => {
         console.warn('Skipped missing image:', imgEl.src);
     };
