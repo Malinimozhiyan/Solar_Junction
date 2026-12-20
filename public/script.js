@@ -89,7 +89,6 @@ document.getElementById('solarLeadForm').addEventListener('submit', async functi
         'images/installation/14.jpeg',
         'images/installation/15.jpeg',
         'images/installation/16.jpeg',
-        'images/installation/17.jpeg',
         'images/installation/18.jpeg',
         'images/installation/19.jpeg',
         'images/installation/20.jpeg',

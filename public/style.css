@@ -718,3 +718,129 @@ footer p {
         height: 260px;     /* Fixed mobile height */
     }
 }
+
+/* PM Surya Ghar Vendor Rating Section */
+.vendor-rating-section {
+    padding: 60px 0;
+    background: #f8fafc;
+}
+
+#vendor-rating .container {
+    width: 96%;
+    max-width: 1340px;
+}
+
+.vendor-rating-card {
+    width: 100%;
+    max-width: 1300px;   /* Much wider on desktop */
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    border-top: 4px solid var(--yellow-sun, #f59e0b);
+}
+
+.vendor-stats {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.rating-score {
+    text-align: center;
+    min-width: 160px;
+    padding: 16px 20px;
+    background: #fefce8;
+    border-radius: 12px;
+    border: 1px solid #fde047;
+}
+
+.rating-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--green-dark, #166534);
+    line-height: 1.1;
+}
+
+.rating-stars {
+    font-size: 1.2rem;
+    margin: 4px 0;
+}
+
+.vendor-details {
+    flex: 1;
+    min-width: 240px;
+}
+
+.vendor-details h3 {
+    margin-bottom: 8px;
+    color: var(--green-dark, #166534);
+}
+
+.vendor-details p {
+    margin: 4px 0;
+    color: #334155;
+}
+
+/* Full-width stacked screenshots so text is large and readable on desktop */
+.vendor-screenshots-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    width: 100%;
+}
+
+.vendor-screenshot-wrapper {
+    width: 100%;
+    padding: 0;
+    background: transparent;
+}
+
+.vendor-screenshot {
+    width: 100%;
+    height: auto;        /* Keeps full screenshot readable with no cropping */
+    border-radius: 8px;
+    display: block;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .vendor-rating-card {
+        padding: 14px;
+    }
+    .vendor-stats {
+        flex-direction: column;
+        text-align: center;
+    }
+    .nav-content {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .navbar nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 10px 16px;
+        width: 100%;
+    }
+
+    .navbar nav a {
+        display: inline-block;
+        font-size: 0.9rem;
+    }
+
+    .navbar nav a.btn-nav {
+        padding: 8px 16px;
+    }
+}
